@@ -1,0 +1,10 @@
+Package: rzigpoc
+Type: Package
+Title: Zig .Call Proof of Concept
+Version: 0.0.1
+Author: You
+Maintainer: Yanni Papandreou <ypapandreou7@gmail.com>
+Description: Minimal POC for calling Zig from R via .Call.
+License: MIT
+Encoding: UTF-8
+LazyData: true

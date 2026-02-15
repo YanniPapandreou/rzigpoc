@@ -1,0 +1,2 @@
+useDynLib(rzigpoc, .registration = TRUE, .fixes = "C_")
+export(zig_add)

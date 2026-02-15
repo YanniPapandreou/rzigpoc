@@ -1,0 +1,24 @@
+ZIG ?= zig
+
+OBJECTS = init.o zigext.o
+
+# R provides:
+#   SHLIB         (e.g. rzigpoc.so)
+#   SHLIB_LD      (linker command)
+#   SHLIB_LDFLAGS (linker flags)
+#   ALL_LIBS      (R, BLAS, etc)
+#   PKG_CPPFLAGS  (includes R include dir)
+#   CFLAGS/CPPFLAGS/etc
+
+all: $(SHLIB)
+
+# Compile Zig source -> object file using zig as the C compiler driver
+zigext.o: zigext.zig
+	$(ZIG) cc -c zigext.zig -o zigext.o $(PKG_CPPFLAGS) $(CPPFLAGS) $(CFLAGS)
+
+# Let R's toolchain link the shared library
+$(SHLIB): $(OBJECTS)
+	$(SHLIB_LD) $(SHLIB_LDFLAGS) -o $@ $(OBJECTS) $(ALL_LIBS)
+
+clean:
+	rm -f $(SHLIB) $(OBJECTS)
